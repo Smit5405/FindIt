@@ -1,0 +1,54 @@
+{% extends 'header2.html' %}
+{% load static %}
+
+{% block content %}
+
+    <form method="POST">
+        {% csrf_token %}
+                
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4> Expert Answers </h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                        <select name="keyword" class="form-control">
+                            {% for data in pref %}
+                                <option value="{{data.keyword_id_id}}">{{data.keyword_id.keyword_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div><br/>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <br/><br/><br/>
+
+
+                    <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Answers</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                              {% for data in eans %}  
+                              <tr>
+                                <td>{{data.answer_description}}</td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                    
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

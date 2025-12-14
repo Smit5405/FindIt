@@ -1,0 +1,59 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+</div>
+</div>
+</div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Datewise Questions</h4>
+                  </div>
+                  <div class="card-body">
+                    <form method="POST">
+                      {% csrf_token %}
+              
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                        <input type="date" name="date" class="form-control">
+                    </div><br/>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <br/><br/><br/>
+
+                    </form>
+                    <table class="display" id="export-button">
+                      <thead>
+                          <th>QUESTIONS</th>
+                          <tr>
+                            <th>Description</th>
+                            <th>Date</th>
+                            <th>Document</th>
+                            <th>Keyword</th>
+                            <th>User</th>
+                          </tr>
+                          
+                        </thead>
+                        <tbody>
+                              {% for data in question %}  
+                              <tr>
+                                <td>{{data.description}}</td>
+                                <td>{{data.question_date}}</td>
+                                <td>{{data.question_doc}}</td>
+                                <td>{{data.keyword_id.keyword_name}}</td>
+                                <td>{{data.user_id.user_name}}</td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                    
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

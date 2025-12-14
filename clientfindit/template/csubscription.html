@@ -1,0 +1,78 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+{% load mathfilters %}
+
+  <div class="body_content">
+
+    <!-- Pricing Table -->
+    <section class="our-pricing pb90 pb30-md">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 m-auto wow fadeInUp">
+            <div class="main-title text-center mb30">
+              <h2 class="title">Subscription Plans</h2>
+              <p class="paragraph mt10">Give your visitor a smooth online experience with a solid UX design</p>
+            </div>
+          </div>
+        </div>
+        <div class="row wow fadeInUp" data-wow-delay="300ms">
+          {% for data in subs %}
+            <div class="col-sm-6 col-xl-3">
+                <div class="pricing_packages text-center bdrs16 overflow-hidden">
+                <div class="heading mb10">
+                    <h1 class="text2">₹ {{data.amount}}<small>/ {{data.durations_descriptions}}</small></h1>
+                    <!-- <h1 class="text1">$139 <small>/ monthly</small></h1> -->
+                    <h4 class="package_title mt-2">{{data.subscription_name}}</h4>
+                </div>
+                <div class="details">
+                    <p class="text mb30">One time fee for one listing or task highlighted in search results</p>
+                   
+
+
+                     {% if request.session.subscription != None %}
+                            <p class="ud-btn btn-white2 add-joining at-home10">Already Subscribed</p>
+                    {% else %}
+              
+
+                    <div class="d-grid">
+                    <!-- <a href="#" class="ud-btn btn-dark-border">Buy Now<i class="fal fa-arrow-right-long"></i></a> -->
+                    <form  action="/clientfindit/clientsuccess/{{data.subscription_id}}/" method="POST">
+                      <!-- class="text-center border border-light p-5" -->
+                      {% csrf_token %}
+                    
+                    
+                      <input type="hidden" name="user_id" id="user_id" required class="form-control mb-4"
+                             placeholder="Name" value="{{request.session.cid}}">
+                    
+                      <!-- RAZORPAY INTEGRATION HERE -->
+                      
+                      <script src="https://checkout.razorpay.com/v1/checkout.js"
+                              data-key="rzp_test_xqFLVuhCdrFUUI"
+                              data-amount="{{data.amount|mul:100}}"
+                              data-currency="INR"
+                              data-order_id="{{payment.id}}"
+                              data-buttontext="BUY NOW"
+                              data-name="Findit"
+                              data-url_root= "https://eneqd3r9zrjok.x.pipedream.net/",
+                              data-description="Subscription"
+                              data-image="/client_static/assets/images/shop/logo2.png"
+                              data-prefill.name="Findit"
+                              data-prefill.email="prajapatishanti1957@gmail.com"
+                              data-theme.color="#F37254">
+                    
+                      </script>
+                      <!-- <i class="fal fa-arrow-right-long"></i> -->
+                      </form>
+                    </div>
+                    {% endif %}
+                </div>
+                </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+{% endblock %}

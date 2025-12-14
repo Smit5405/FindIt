@@ -1,0 +1,60 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+               
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Feedack Table</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                      <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Feedack ID</th>
+                            <th>User ID</th>
+                            <th>Description</th>
+                            <th>Feedack Date</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                              {% for data in feedback %}  
+                              <tr>
+                                <td>{{data.feedback_id}}</td>
+                                <td>{{data.user_id.user_name}}</td>
+                                <td>{{data.description}}</td>
+                                <td>{{data.feedback_date}}</td>
+                                <td> 
+                                  <ul class="action"> 
+                                    
+                                    <li class="delete"><a href="/delfeedback/{{data.feedback_id}}">
+                                      <img alt="delete icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/delete.png' %}" 
+                                      type="image/png"
+                                      /></a></li>
+                                  </ul>
+                                </td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

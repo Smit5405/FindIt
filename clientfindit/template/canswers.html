@@ -1,0 +1,239 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% load custom_filters %}
+{% block content %}
+
+
+  
+    <!-- Breadcumb Sections -->
+    <section class="breadcumb-section pt-0">
+      <div class="cta-service-v6 cta-banner mx-auto maxw1700 pt120 pb120 bdrs16 position-relative overflow-hidden d-flex align-items-center mx20-lg px30-lg">
+        <img class="left-top-img wow zoomIn" src="{% static 'images/vector-img/left-top.png' %}" alt="">
+        <img class="right-bottom-img wow zoomIn" src="{% static 'images/vector-img/right-bottom.png' %}" alt="">
+        <img class="service-v1-vector d-none d-lg-block zi1" src="{% static 'images/about/about-11.png' %}" alt="">
+        <img class="vector-v12 bounce-y d-none d-lg-block" src="{% static 'images/about/element-12.png' %}" alt="">
+        <div class="container">
+          <div class="row wow fadeInUp">
+            <div class="col-xl-7">
+              <div class="position-relative">
+                <h2 class="text-white">Answer List</h2>
+                <p class="text text-white">"The right answer is often the simplest one."</p>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listings All Lists -->
+    <section class="pt30 pb90">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-20">
+            <div class="row align-items-center mb20">
+              
+              <div class="col-md-6">
+                <div class="page_control_shorting d-md-flex align-items-center justify-content-center justify-content-md-end">
+                  <div class="dropdown-lists d-block d-lg-none me-2 mb10-sm">
+                    <ul class="p-0 mb-0 text-center text-md-start">
+                      <li>
+                        <!-- Advance Features modal trigger -->
+                        <button type="button" class="open-btn filter-btn-left"> <img class="me-2" src="{% static 'images/icon/all-filter-icon.svg' %}" alt=""> All Filter</button>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="row">
+              <div class="col-md-6 col-lg-12">
+                <div class="freelancer-style1 bdr1 hover-box-shadow row ms-0 align-items-lg-center">
+                  <div class="col-lg-8 ps-0">
+                    <div class="d-lg-flex bdrr1 bdrn-xl pr15 pr0-lg">
+                      <div class="thumb w60 position-relative rounded-circle mb15-md">
+                        <img class="rounded-circle mx-auto" src="{% static 'images/team/client-1.png' %}" alt="">
+                        <span class="online-badge2"></span>
+                      </div>
+                      
+                      <div class="details ml15 ml0-md mb15-md">
+                        
+                        <h5 class="title mb-3">{{q.description}}</h5>
+                        <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-place fz16 vam text-thm2 me-1"></i> {{q.user_id.user_name}}</p>
+                        <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-30-days fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs"></i>{{q.question_date}}</p>
+                        <p class="mb-0 fz14 list-inline-item mb5-sm"><i class="flaticon-contract fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs"></i>{{q.question_doc}}</p>
+                                                
+                      </div>
+                    </div>
+                  </div>
+              
+                </div>
+              </div>
+            </div>
+
+            <h3>Answers</h3>
+              {% for data in answers %}
+                <div class="row">
+                  <div class="col-md-6 col-lg-12">
+                    <div class="freelancer-style1 bdr1 hover-box-shadow row ms-0 align-items-lg-center">
+                      <div class="col-lg-8 ps-0">
+                        <div class="d-lg-flex bdrr1 bdrn-xl pr15 pr0-lg">
+                          <div class="thumb w60 position-relative rounded-circle mb15-md">
+                            <img class="rounded-circle mx-auto" src="{% static 'images/team/client-1.png' %}" alt="">
+                            <span class="online-badge2"></span>
+                          </div>
+                          
+                          <div class="details ml15 ml0-md mb15-md">
+                            
+                            <h5 class="title mb-3">{{data.answer_description}}</h5>
+                            <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-place fz16 vam text-thm2 me-1"></i> {{data.user_id.user_name}}</p>
+                            <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-place fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs "></i><b>Expert Name: </b>{{data.expert_id.expert_name}}</p>
+                            <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-30-days fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs"></i>{{data.answer_date}}</p>
+                            <p class="mb-0 fz14 list-inline-item mb5-sm"><i class="flaticon-contract fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs"></i>
+                            <a href="{% static 'doc/' %}{{data.answer_doc}}">  {{data.answer_doc}} </a> </p>
+                            <!-- <p class="text mt10">{{data.answer_description}}</p> -->
+                            {% for v in votes %}
+                              {% if v.answer_id_id == data.answer_id %}
+                                <div class="skill-tags d-flex align-items-center justify-content-start"> 
+                                  {% if v.answer_id_id not in usercount %}
+                                    <form action="/clientfindit/posvote/" method="POST">
+                                      {% csrf_token %}
+                                      <input type="hidden" name="answer_id" value="{{data.answer_id}}"/>
+                                      <input type="hidden" name="question_id" value="{{questions}}"/>
+                                      <button class="tag" style="height: 48px;width: 15;" type="submit">
+                                        <span class="tag">
+                                          <img src="{% static 'images/like1.svg' %}" height="20" width="20"/>
+                                          {{v.positive_vote}}
+                                        </span>
+                                      </button>
+                                    </form>
+`
+                                    <form action="/clientfindit/negvote/" method="POST">
+                                      {% csrf_token %}
+                                      <input type="hidden" name="answer_id" value="{{data.answer_id}}"/>
+                                      <input type="hidden" name="question_id" value="{{questions}}"/>
+                                      <button class="tag mx10" style="height: 48px;width: 15;" type="submit">
+                                        <span class="tag mx10">
+                                          <img src="{% static 'images/dislike1.svg' %}" height="20" width="20"/>
+                                          {{v.negative_vote}}
+                                        </span>
+                                      </button>
+                                    </form>
+                                    {% else %}
+                                      {% if dict|get_value:v.answer_id_id == 1 %}
+                                      
+                                      <form action="/clientfindit/negvote/" method="POST">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="answer_id" value="{{data.answer_id}}"/>
+                                        <input type="hidden" name="question_id" value="{{questions}}"/>
+                                          <span class="tag">
+                                            <img src="{% static 'images/like1.svg' %}" height="20" width="20"/>
+                                            {{v.positive_vote}}
+                                          </span>
+      
+                                          <button class="tag mx10" style="height: 48px;width: 15;" type="submit">
+                                            <span class="tag mx10">
+                                              <img src="{% static 'images/dislike1.svg' %}" height="20" width="20"/>
+                                              {{v.negative_vote}}
+                                            </span>
+                                          </button>
+                                        </form>
+                                        {% else %}
+                                          <form action="/clientfindit/posvote/" method="POST">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="answer_id" value="{{data.answer_id}}"/>
+                                            <input type="hidden" name="question_id" value="{{questions}}"/>
+                                            <button class="tag" style="height: 48px;width: 15;" type="submit">
+                                              <span class="tag">
+                                                <img src="{% static 'images/like1.svg' %}" height="20" width="20"/>
+                                                {{v.positive_vote}}
+                                              </span>
+                                            </button>
+        
+                                            <span class="tag mx10">
+                                              <img src="{% static 'images/dislike1.svg' %}" height="20" width="20"/>
+                                              {{v.negative_vote}}
+                                            </span>
+                                          </form>
+                                      {% endif %}
+                                  {% endif %}
+                                </div>  
+                              {% endif %}
+                            {% endfor %}
+                            
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 ps-0 ps-xl-3 pe-0">
+                        <div class="details">
+                          <!-- <div class="text-lg-end">
+                            <span class="tag">
+                              <a href="/clientfindit/clientfav/{{data.answer_id}}"><img src="{% static 'images/favourite1.png' %}" height="20" width="20"/>
+                            </span>
+                          </div> -->
+                          <div class="d-grid mt15">
+                            <a href="/clientfindit/clientaddfav/{{data.answer_id}}" class="ud-btn btn-light-thm">Add to favourtie<i class="fal fa-arrow-right-long"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="row">
+              <div class="mbp_pagination mt30 text-center" style="margin-left: 600px;">
+                {% if answers.has_other_pages %}
+                  <ul class="pagination page_navigation">
+                    {% if answers.has_previous %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ answers.previous_page_number }}"> 
+                          <span class="fas fa-angle-left"></span>
+                        </a>
+                      </li>
+                    {% else %}
+                      <li class="page-item">
+                        <span class="page-link"><span class="fas fa-angle-left"></span></span>
+                      </li>
+                    {% endif %}
+              
+                    {% for i in answers.paginator.page_range %}
+                      {% if answers.number == i %}
+                        <li class="page-item active" aria-current="page">
+                          <a class="page-link" href="#"> {{ i }} <span class="sr-only">(current)</span></a>
+                        </li>
+                      {% else %}
+                        <li class="page-item">
+                          <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+              
+                    {% if answers.has_next %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ answers.next_page_number }}">
+                          <span class="fas fa-angle-right"></span>
+                        </a>
+                      </li>
+                    {% else %}
+                      <li class="page-item">
+                        <span class="page-link"><span class="fas fa-angle-right"></span></span>
+                      </li>
+                    {% endif %}
+                  </ul>
+                  
+                  <p class="mt10 mb-0 pagination_page_count text-center">
+                    Showing {{ answers.start_index }} - {{ answers.end_index }} of {{ answers.paginator.count }} items
+                  </p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{% endblock %}

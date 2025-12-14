@@ -1,0 +1,135 @@
+{% extends 'header1.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Search Modal -->
+<div class="search-modal">
+  <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+    tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalToggleLabel"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+              class="fal fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="popup-search-field search_area">
+            <input type="text" class="form-control border-0" placeholder="What service are you looking for today?">
+            <label><span class="far fa-magnifying-glass"></span></label>
+            <button class="ud-btn btn-thm" type="submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Nav  -->
+
+<div class="dashboard__content hover-bgc-color">
+  <div class="row pb40">
+    <div class="col-lg-12">
+      <div class="dashboard_title_area">
+        <h2>Wishlist</h2>
+        <p class="text">A little list of things you love and wish for!</p>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    
+    <div class="col-xl-12">
+      <div class="ps-widget bgc-white bdrs4 p30 mb30 position-relative">
+        
+        <div class="packages_table table-responsive">
+          {% for data in wishlist %}
+          <table class="table-style3 table at-savesearch">
+            <tbody class="t-body">
+              <tr>
+                <th class="ps-0 pt-0" scope="row">
+                  <div class="job-list-style1 at-dashboard p-0 d-xl-flex align-items-start mb-0">
+                    <div class="icon2 mb10-lg mb-0 me-3 bg-transparent">
+                      <button onclick="window.open('/static/assets/{{ data.books_id.description }}')">
+                        <img class="wa" src="/static/assets/images/{{data.books_id.cover_img}}" alt="{{data.books_id.cover_img}}" style="height:100px; width: 100px;">
+                      </button>
+                      <!-- <p>Image Path: {{ data.cover_img }}</p> -->
+
+                      <!-- src="{% static 'images/team/client-1.png' %} -->
+                    </div>
+                    <div class="details">
+                      <h5>{{data.books_id.books_name}}</h5>
+                      <h6 class="mb-3 text-thm">{{data.books_id.description}}</h6>
+                    </div>
+                  </div>
+                </th>
+                
+                <td class="vam" style="text-align: center;">
+                  <p class="list-inline-item mb-0">$125k-$135k Hourly</p>
+                  <p class="list-inline-item mb-0 bdrl1 pl15 bdrn-lg pl5-lg">1-5 Days</p>
+                  <p class="list-inline-item mb-0 bdrl1 pl15 bdrn-lg pl5-lg">Expensive</p>
+                  <p class="list-inline-item mb-0 bdrl1 pl15 bdrn-lg pl5-lg">Remote</p>
+                </td>
+                
+                <td class="vam">
+                  <a href="/clientfindit/deletebooks/{{data.wishlist_id}}" type="image/png" class="icon" data-bs-toggle="tooltip" data-bs-placement="top" title=""
+                    data-bs-original-title="Delete" aria-label="Delete"><span class="flaticon-delete"></span></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+          {% endfor %}
+        </div>
+
+        <div class="mbp_pagination mt30 text-center" style="margin-left: 600px;">
+          {% if wishlist.has_other_pages %}
+            <ul class="pagination page_navigation">
+              {% if wishlist.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{ wishlist.previous_page_number }}"> 
+                    <span class="fas fa-angle-left"></span>
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item">
+                  <span class="page-link"><span class="fas fa-angle-left"></span></span>
+                </li>
+              {% endif %}
+        
+              {% for i in wishlist.paginator.page_range %}
+                {% if wishlist.number == i %}
+                  <li class="page-item active" aria-current="page">
+                    <a class="page-link" href="#"> {{ i }} <span class="sr-only">(current)</span></a>
+                  </li>
+                {% else %}
+                  <li class="page-item">
+                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+        
+              {% if wishlist.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{ wishlist.next_page_number }}">
+                    <span class="fas fa-angle-right"></span>
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item">
+                  <span class="page-link"><span class="fas fa-angle-right"></span></span>
+                </li>
+              {% endif %}
+            </ul>
+            
+            <p class="mt10 mb-0 pagination_page_count text-center">
+              Showing {{ wishlist.start_index }} - {{ wishlist.end_index }} of {{ wishlist.paginator.count }} items
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

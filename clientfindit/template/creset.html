@@ -1,0 +1,63 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+
+  
+  <div class="body_content">
+    <!-- Our SignUp Area -->
+    <section class="our-register">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 m-auto wow fadeInUp" data-wow-delay="300ms">
+            <div class="main-title text-center">
+              <h2 class="title">Reset</h2>
+              <p class="paragraph">Reset your password</p>
+            </div>
+          </div>
+        </div>
+        <div class="row wow fadeInRight" data-wow-delay="300ms">
+            
+        <form method="POST" class="theme-form" action="/clientfindit/clientreset/">
+            {% csrf_token %}
+            <div class="col-xl-6 mx-auto">
+                <div class="log-reg-form search-modal form-style1 bgc-white p50 p30-sm default-box-shadow1 bdrs12">
+                  <div class="mb30">
+                    <h4>Forget Password</h4>
+                    <!-- <p class="text mt20">Already have an account? <a href="page-login.html" class="text-thm">Log In!</a></p> -->
+                  </div>
+                  <div class="form-group">
+                    <label class="col-form-label pt-0">Enter OTP</label>
+                    <div class="row">
+                      <div class="col">
+                        <input class="form-control text-center opt-text" type="text" name="otp">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 mb-4"><span class="reset-password-link">If don't receive OTP?<a class="btn-link text-danger" href="#">Resend</a></span></div>
+                  <h6 class="mt-4">Create Your Password</h6>
+                  <div class="form-group">
+                    <label class="col-form-label">New Password</label>
+                    <div class="form-input position-relative">
+                      <input class="form-control" type="password" name="pass" required="" placeholder="*********">
+                      <div class="show-hide"><span class="show"></span></div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="col-form-label">Retype Password</label>
+                    <input class="form-control" type="password" name="cpass" required="" placeholder="*********">
+                  </div>
+                  <div class="d-grid mb20">
+                    <button class="ud-btn btn-thm default-box-shadow2" type="submit">Done<i class="fal fa-arrow-right-long"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <p class="mt-4 mb-0 text-center">Already have an password?<a class="ms-2" href="login.html">Sign in</a></p>
+          </form> 
+      </div>
+    </section>
+
+    {% endblock %}

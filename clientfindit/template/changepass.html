@@ -1,0 +1,40 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+<div class="col-lg-7" style="margin-left: 300px;">
+    <div class="row">
+      <form class="form-style1"  data-parsley-validate method="post">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="mb20">
+              <label class="heading-color ff-heading fw500 mb10">Old Password</label>
+              <input type="password" class="form-control" value="{{user.password}}" placeholder="********" required>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="mb20">
+              <label class="heading-color ff-heading fw500 mb10">New Password</label>
+              <input type="password" class="form-control" placeholder="********" id="pass" name="pass" required>
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <div class="mb20">
+              <label class="heading-color ff-heading fw500 mb10">Confirm New Password</label>
+              <input type="password" class="form-control" placeholder="********" name="cpass" data-parsley-equalto="#pass" required>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="text-start">
+              <button type="submit" class="ud-btn btn-thm" href="/clientfindit/clientprofile/">Save<i class="fal fa-arrow-right-long"></i></button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

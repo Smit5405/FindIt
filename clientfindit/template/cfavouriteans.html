@@ -1,0 +1,92 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+
+{% if messages %}
+<div class="alert-messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+  <div class="body_content">
+    <!-- Blog Section -->
+    <section class="pt40 pb0">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="main-title">
+              <h2 class="title">Favourite Answers</h2>
+              <!-- <p class="text mb-0">Give your visitor a smooth online experience with a solid UX design</p> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop Cart Area -->
+    <section class="shop-checkout pt-0">
+      <div class="container">
+        <div class="row wow fadeInUp" data-wow-delay="300ms">
+            <div class="col-lg-12">
+                <div class="shopping_cart_table table-responsive">
+                    <table class="table table-borderless">
+                    
+                    <tbody class="table_body">
+                        <!-- <tr>
+                        <td class="pl30 ">
+                            <div class="cart_list d-flex align-items-center">
+                            <div class="cart-img"><img src="{% static 'images/shop/cart-1.png' %}" alt="cart-1.png"></div>
+                            <h5 class="mb-0">Herschel backpack</h5>
+                            </div>
+                        </td>
+                        <td><div class="cart-price">$298</div></td>
+                        <td>
+                            <div class="cart-quantity">
+                            <div class="quantity-block">
+                                <button class="quantity-arrow-minus"> <span class="fa fa-minus"></span> </button>
+                                <input class="quantity-num" type="number" value="12" />
+                                <button class="quantity-arrow-plus"> <span class="fas fa-plus"></span> </button>
+                            </div>
+                            </div>
+                             <input class="cart_count text-center" placeholder="2" type="number"> 
+                        </td>
+                        <td><div class="cart-subtotal pl5">$1.298</div></td>
+                        <td><div class="cart-delete"><span class="flaticon-delete"></span></div></td>
+                        </tr> -->
+                        {% for data in favans %}
+                        <tr>
+                          <td class="pl30 ">
+                              <div class="cart_list d-flex align-items-center">
+                              <div ><img src="{% static 'images/team/client-5.png' %}" alt="cart-1.png"></div>
+                              <h5 class="mb-0 ms-3">{{data.answer_id.answer_description}}</h5>
+                              </div>
+                          </td>
+                          
+                          <td>
+                            <div class="cart-delete">
+                            <a href="/clientfindit/delfav/{{data.favouriteanswers_id}}" type="image/png" class="icon" data-bs-toggle="tooltip" data-bs-placement="top" title=""
+                              data-bs-original-title="Delete" aria-label="Delete"><span class="flaticon-delete"></span></a></div>
+                          </td>
+                          <!-- <td><div class="cart-delete"><li class="delete"><a href="/clientfindit/delfav/{{data.favouriteanswers_id}}">
+                            <img alt="delete icon" height="15px" width="15px" 
+                            src="{% static 'assets/images/delete.png' %}" 
+                            type="image/png"
+                            /></a></li></div></td> -->
+                          </tr> 
+                        {% endfor %}   
+                    </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+{% endblock %}

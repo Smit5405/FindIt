@@ -1,0 +1,368 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Search Modal -->
+  <div class="search-modal">
+    <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalToggleLabel"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fal fa-xmark"></i></button>
+          </div>
+          <div class="modal-body">
+            <div class="popup-search-field search_area">
+              <input type="text" class="form-control border-0" placeholder="What service are you looking for today?">
+              <label><span class="far fa-magnifying-glass"></span></label>
+              <button class="ud-btn btn-thm" type="submit">Search</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Filter Content In Hiddn SideBar -->
+  <div class="lefttside-hidden-bar">
+    <div class="hsidebar-header bdrb1">
+      <h4 class="list-title">All filters</h4>
+      <div class="sidebar-close-icon"><span class="far fa-times"></span></div>
+    </div>
+    <div class="hsidebar-content">
+      <div class="widget-wrapper">
+        <div class="sidebar-accordion">
+          <div class="accordion" id="accordionExample2">
+            <div class="card mb20 pb10">
+              <div class="card-header active" id="headingZero">
+                <h4>
+                  <button class="btn btn-link ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZero" aria-expanded="true" aria-controls="collapseZero">Category</button>
+                </h4>
+              </div>
+              <div id="collapseZero" class="collapse show" aria-labelledby="headingZero" data-parent="#accordionExample">
+                <div class="card-body card-body px-0 pt-0">
+                  <div class="checkbox-style1">
+                    <label class="custom_checkbox">UX Designer
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(1,945)</span>
+                    </label>
+                    <label class="custom_checkbox">Web Developers
+                      <input type="checkbox" checked="checked">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(8,136)</span>
+                    </label>
+                    <label class="custom_checkbox">Illustrators
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(917)</span>
+                    </label>
+                    <label class="custom_checkbox">Node.js
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(240)</span>
+                    </label>
+                    <label class="custom_checkbox">Project Managers
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(2,460)</span>
+                    </label>
+                  </div>
+                  <a class="text-thm" href="#">+20 more</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card mb20 pb0">
+              <div class="card-header" id="headingOnes">
+                <h4>
+                  <button class="btn btn-link ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOnes" aria-expanded="true" aria-controls="collapseOnes">Price</button>
+                </h4>
+              </div>
+              <div id="collapseOnes" class="collapse" aria-labelledby="headingOnes" data-parent="#accordionExample">
+                <div class="card-body card-body px-0 pt-0">
+                  <!-- Range Slider Mobile Version -->
+                  <div class="range-slider-style2">
+                    <div class="range-wrapper">
+                      <div class="mb10 mt15" id="slider"></div>
+                      <div class="d-flex align-items-center justify-content-center">
+                        <span id="slider-range-value1"></span><i class="fa-sharp fa-solid fa-minus mx-2 dark-color icon"></i>
+                        <span id="slider-range-value2"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card mb20 pb5">
+              <div class="card-header" id="headingThrees">
+                <h4>
+                  <button class="btn btn-link ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThrees" aria-expanded="true" aria-controls="collapseThrees">Languange</button>
+                </h4>
+              </div>
+              <div id="collapseThrees" class="collapse" aria-labelledby="headingThrees" data-parent="#accordionExample">
+                <div class="card-body card-body px-0 pt-0">
+                  <div class="checkbox-style1 mb15">
+                    <label class="custom_checkbox">Turkish
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(1,945)</span>
+                    </label>
+                    <label class="custom_checkbox">English
+                      <input type="checkbox" checked="checked">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(8,136)</span>
+                    </label>
+                    <label class="custom_checkbox">Italian
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(917)</span>
+                    </label>
+                    <label class="custom_checkbox">Spanish
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="right-tags">(240)</span>
+                    </label>
+                  </div>
+                  <a class="text-thm" href="#">+20 more</a>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Filter Content In Hiddn SideBar -->
+  <div class="hiddenbar-body-ovelay"></div>
+
+    <!-- Breadcumb Sections -->
+    <section class="breadcumb-section pt-0">
+      <div class="cta-service-v1 cta-banner mx-auto maxw1700 pt120 pb120 bdrs16 position-relative overflow-hidden d-flex align-items-center mx20-lg px30-lg">
+        <img class="left-top-img wow zoomIn" src="{% static 'images/vector-img/left-top.png' %}" alt="">
+        <img class="right-bottom-img wow zoomIn" src="{% static 'images/vector-img/right-bottom.png' %}" alt="">
+        <img class="service-v1-vector bounce-y d-none d-xl-block" src="{% static 'images/vector-img/vector-service-v1.png' %}" alt="">
+        <div class="container">
+          <div class="row wow fadeInUp">
+            <div class="col-xl-7">
+              <div class="position-relative">
+                <h2>Question List</h2>
+                <p class="text mb30">All the Lorem Ipsum generators on the Internet tend to repeat.</p>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listings All Lists -->
+    <section class="pt30 pb90">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3">
+            <div class="list-sidebar-style1 d-none d-lg-block">
+              <div class="accordion" id="accordionExample">
+                <div class="card mb20 pb10 mt-0">
+                  <div class="card-header active" id="heading0">
+                    <h4>
+                      <button class="btn btn-link ps-0 pt-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapse0" aria-expanded="true" aria-controls="collapse0">Keywords</button>
+                    </h4>
+                  </div>
+                  {% for data in keyword %}
+                  <div id="collapse0" class="collapse show" aria-labelledby="heading0" data-parent="#accordionExample">
+                    
+                      <div class="checkbox-style1 mb15">
+                        <label class="custom_checkbox">
+                          <a href="/clientfindit/clientquestions/{{data.keyword_id}}">{{data.keyword_name}}</a>
+                          <!-- <input type="checkbox">
+                          <span class="checkmark"></span> -->
+                          <!-- <span class="right-tags">{{data.keyword_id}}</span> -->
+                        </label>
+                      </div>
+                  </div>
+                  {% endfor %}
+                  <a class="text-thm" href="#">+20 more</a>
+                </div>    
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-9">
+            <div class="row align-items-center mb20">
+              <div class="col-md-6">
+                
+              </div>
+              <div class="col-md-6">
+                <div class="page_control_shorting d-md-flex align-items-center justify-content-center justify-content-md-end">
+                  <div class="dropdown-lists d-block d-lg-none me-2 mb10-sm">
+                    <ul class="p-0 mb-0 text-center text-md-start">
+                      <li>
+                        <!-- Advance Features modal trigger -->
+                        <button type="button" class="open-btn filter-btn-left"> <img class="me-2" src="{% static 'images/icon/all-filter-icon.svg' %}" alt=""> All Filter</button>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          
+              {% for data in questions %}
+              <div class="row">
+                <div class="col-md-6 col-lg-12">
+                  <div class="freelancer-style1 bdr1 hover-box-shadow row ms-0 align-items-lg-center">
+                    <div class="col-lg-8 ps-0">
+                      <div class="d-lg-flex bdrr1 bdrn-xl pr15 pr0-lg">
+                        <div class="thumb w60 position-relative rounded-circle mb15-md">
+                          <img class="rounded-circle mx-auto" src="{% static 'images/team/client-1.png' %}" alt="">
+                          <span class="online-badge2"></span>
+                        </div>
+                        
+                        <div class="details ml15 ml0-md mb15-md">
+                          
+                          <h5 class="title mb-3">{{data.description}}</h5>
+                          <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-place fz16 vam text-thm2 me-1"></i> {{data.user_id.user_name}}</p>
+                          <p class="mb-0 fz14 list-inline-item mb5-sm pe-1"><i class="flaticon-30-days fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs"></i>{{data.question_date}}</p>
+                          <i class="flaticon-contract fz16 vam text-thm2 me-1 bdrl1 pl15 pl0-xs bdrn-xs"></i><a href="{% static 'doc/' %}{{data.question_doc}}">{{data.question_doc}}</a>
+                          <p class="text mt10">{{data.keyword_id.keyword_name}}</p>
+                          <!-- <div class="skill-tags d-flex align-items-center justify-content-start">
+                            <span class="tag">
+                              <img src="{% static 'images/like1.svg' %}" height="20" width="20"/>
+                            </span>
+                            <span class="tag mx10">
+                              <img src="{% static 'images/dislike1.svg' %}" height="20" width="20"/>
+                            </span>
+                          </div> -->
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-4 ps-0 ps-xl-3 pe-0">
+                      <div class="details">
+                        {% if request.session.cid %}
+                        <div class="d-grid mt15">
+                          <a href="/clientfindit/clientpostans/{{data.question_id}}" class="ud-btn btn-light-thm">Post Answers<i class="fal fa-arrow-right-long"></i></a>
+                        </div>
+                        {% else %}
+                        <div class="d-grid mt15">
+                          <a href="/clientfindit/clientlogin/" class="ud-btn btn-light-thm">Post Answers<i class="fal fa-arrow-right-long"></i></a>
+                        </div>
+                        {% endif %}
+
+                        {% if request.session.cid %}
+                        <div class="d-grid mt15">
+                          <a href="/clientfindit/clientanswers/{{data.question_id}}" class="ud-btn btn-light-thm">View Answers<i class="fal fa-arrow-right-long"></i></a>
+                        </div>
+                        {% else %}
+                        <div class="d-grid mt15">
+                          <a href="/clientfindit/clientlogin/" class="ud-btn btn-light-thm">View Answers<i class="fal fa-arrow-right-long"></i></a>
+                        </div>
+                        {% endif %}
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+
+            </div>
+            <div class="row">
+
+              <div class="mbp_pagination mt30 text-center" style="margin-left: 600px;">
+                {% if questions.has_other_pages %}
+                  <ul class="pagination page_navigation">
+                    {% if questions.has_previous %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ questions.previous_page_number }}"> 
+                          <span class="fas fa-angle-left"></span>
+                        </a>
+                      </li>
+                    {% else %}
+                      <li class="page-item">
+                        <span class="page-link"><span class="fas fa-angle-left"></span></span>
+                      </li>
+                    {% endif %}
+              
+                    {% for i in questions.paginator.page_range %}
+                      {% if questions.number == i %}
+                        <li class="page-item active" aria-current="page">
+                          <a class="page-link" href="#"> {{ i }} <span class="sr-only">(current)</span></a>
+                        </li>
+                      {% else %}
+                        <li class="page-item">
+                          <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+              
+                    {% if questions.has_next %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ questions.next_page_number }}">
+                          <span class="fas fa-angle-right"></span>
+                        </a>
+                      </li>
+                    {% else %}
+                      <li class="page-item">
+                        <span class="page-link"><span class="fas fa-angle-right"></span></span>
+                      </li>
+                    {% endif %}
+                  </ul>
+                  
+                  <p class="mt10 mb-0 pagination_page_count text-center">
+                    Showing {{ questions.start_index }} - {{ questions.end_index }} of {{ questions.paginator.count }} items
+                  </p>
+                {% endif %}
+              </div>
+              
+              
+              <!-- <div class="mbp_pagination mt30 text-center" style="margin-left: 700px;">
+              {% if questions.has_other_pages %}
+                  <ul class="pagination">
+                    {% if questions.has_previous %}
+                      <li><a href="?page={{ pro.previous_page_number }}">&laquo;</a></li>
+                    {% else %}
+                      <li class="disabled"><span>&laquo;</span></li>
+                    {% endif %}
+                    {% for i in questions.paginator.page_range %}
+                      {% if questions.number == i %}
+                        <li class="page-item active"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+                      {% else %}
+                        <li><a href="?page={{ i }}">{{ i }}</a></li>
+                      {% endif %}
+                    {% endfor %}
+                    {% if questions.has_next %}
+                      <li><a href="?page={{ pro.next_page_number }}">&raquo;</a></li>
+                    {% else %}
+                      <li class="disabled"><span>&raquo;</span></li>
+                    {% endif %}
+                  </ul>
+                  {% endif %}
+                </div> -->
+              
+                <!-- <ul class="page_navigation">
+                  <li class="page-item">
+                    <a class="page-link" href="#"> <span class="fas fa-angle-left"></span></a>
+                  </li>
+                  <li class="page-item"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item active" aria-current="page">
+                    <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+                  </li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#">4</a></li>
+                  <li class="page-item d-inline-block d-sm-none"><a class="page-link" href="#">...</a></li>
+                  <li class="page-item"><a class="page-link" href="#">5</a></li>
+                  <li class="page-item d-none d-sm-inline-block"><a class="page-link" href="#">...</a></li>
+                  <li class="page-item d-none d-sm-inline-block"><a class="page-link" href="#">20</a></li>
+                  <li class="page-item">
+                    <a class="page-link" href="#"><span class="fas fa-angle-right"></span></a>
+                  </li>
+                </ul>
+                <p class="mt10 mb-0 pagination_page_count text-center">1 - 20 of 300+ property available</p> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{% endblock %}

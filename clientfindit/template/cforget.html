@@ -1,0 +1,51 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+  <div class="body_content">
+    <!-- Our SignUp Area -->
+    <section class="our-register">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 m-auto wow fadeInUp" data-wow-delay="300ms">
+            <div class="main-title text-center">
+              <h2 class="title">Forget</h2>
+              <p class="paragraph">If you forget your password enter the details to reset it</p>
+            </div>
+          </div>
+        </div>
+        <div class="row wow fadeInRight" data-wow-delay="300ms">
+            
+        <form method="POST" class="theme-form">
+            {% csrf_token %}
+            <div class="col-xl-6 mx-auto">
+                <div class="log-reg-form search-modal form-style1 bgc-white p50 p30-sm default-box-shadow1 bdrs12">
+                  <div class="mb30">
+                    <h4>Forget Password</h4>
+                    <!-- <p class="text mt20">Already have an account? <a href="page-login.html" class="text-thm">Log In!</a></p> -->
+                  </div>
+                  <div class="form-group">
+                    <label class="col-form-label">Enter Your E-mail Address</label>
+                    <div class="row">
+                      <div class="col-8 col-sm-9">
+                        <input class="form-control mb-1" type="email" placeholder="test@gmail.com" name="username">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-grid mb20">
+                    <button class="ud-btn btn-thm default-box-shadow2" type="submit">Send OTP<i class="fal fa-arrow-right-long"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <p class="mt-4 mb-0 text-center">Already have an password?<a class="ms-2" href="/clientfindit/clientlogin/">Sign in</a></p>
+          </form> 
+      </div>
+    </section>
+
+    {% endblock %}
+
+
+    
+    

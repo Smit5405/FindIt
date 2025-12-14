@@ -1,0 +1,87 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+<script
+      src="https://code.jquery.com/jquery-3.7.0.js"
+      integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM="
+      crossorigin="anonymous">
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.js"></script>
+
+<style>
+  .parsley-errors-list {
+      color: red;
+  }
+</style>
+
+  <div class="body_content">
+    <!-- Our SignUp Area -->
+    <section class="our-register">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 m-auto wow fadeInUp" data-wow-delay="300ms">
+            <div class="main-title text-center">
+              <h2 class="title">My Profile</h2>
+              <p class="paragraph">Give your visitor a smooth online experience with a solid UX design</p>
+            </div>
+          </div>
+        </div>
+        <form method="POST" data-parsley-validate enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="row wow fadeInRight" data-wow-delay="300ms">
+            <div class="col-xl-6 mx-auto">
+              <div class="log-reg-form search-modal form-style1 bgc-white p50 p30-sm default-box-shadow1 bdrs12">
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">Upload Image</label><br>
+                  
+                  
+                  <!-- <img id="preview" src="{% static 'assets/images/' %}{{ user.user_img }}" alt="Image Preview" style="display: none; max-width: 100px; margin-top: 10px;"> -->
+                  <img class="img-70 rounded-circle" alt="" src="{% static 'assets/images/' %}{{ user.user_img }}" height="150px" width="150px"><br><br>
+                  <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click();">Upload Image</button><br>
+                  <input type="file" id="fileInput" name="user_img" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                  <script>
+                    function previewImage(event) {
+                      var input = event.target;
+                      if (input.files && input.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                          var preview = document.getElementById('preview');
+                          preview.src = e.target.result;
+                          preview.style.display = 'block';
+                        };
+                        reader.readAsDataURL(input.files[0]);
+                      }
+                    }
+                  </script>
+                </div>
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">Username</label>
+                  <input type="text" class="form-control" name="user_name" placeholder="alitf" value="{{user.user_name}}" required data-parsley-required-message="Username is required">
+                </div>
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">User Contact</label>
+                  <input type="text" class="form-control" name="user_contact" placeholder="0000000000" value="{{user.user_contact}}" required data-parsley-required-message="Contact is required">
+                </div>
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">Email</label>
+                  <input type="email" class="form-control" name="email" placeholder="alitfn58@gmail.com" value="{{user.email}}" required data-parsley-required-message="Email is required" data-parsley-type="email">
+                </div>
+                <!-- <div class="mb25">
+                  <label class="form-label fw500 dark-color">Password</label>
+                  <input type="text" class="form-control" name="pass" placeholder="********" value="{{user.password}}" required data-parsley-required-message="Password is required" data-parsley-type="password" disabled>
+                </div> -->
+                
+                <div class="d-grid mb20">
+                  <a class="fz14 ff-heading" href="/clientfindit/clientchangepass/">Change password?</a>
+                  <button type="submit" class="ud-btn btn-thm" href="/clientfindit/clientdashboard/">Save<i class="fal fa-arrow-right-long"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form> 
+      </div>
+    </section>
+
+    {% endblock %}

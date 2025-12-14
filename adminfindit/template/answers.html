@@ -1,0 +1,72 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+                
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Answers Table</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                      <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Answer ID</th>
+                            <th>Question ID</th>
+                            <th>User ID</th>
+                            <th>Expert ID</th>
+                            <th>Description</th>
+                            <th>Answer Date</th>
+                            <th>Answer Document</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                              {% for data in answers %}  
+                              <tr>
+                                <td>{{data.answer_id}}</td>
+                                <td>{{data.question_id.description}}</td>
+                                <td>{{data.user_id.user_name}}</td>
+                                <td>{{data.expert_id.expert_name}}</td>
+                                <td>{{data.answer_description}}</td>
+                                <td>{{data.answer_date}}</td>
+                                <td>{{data.answer_doc}}</td>
+                                <td> 
+                                  <ul class="action"> 
+                                    <li class="edit"><a href="/upanswers/{{data.answer_id}}">
+                                      <img alt="update icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/update.png' %}" 
+                                      type="image/png"
+                                      />
+                                    </a></li>
+                                    <li class="delete"><a href="/delanswers/{{data.answer_id}}">
+                                      <img alt="delete icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/delete.png' %}" 
+                                      type="image/png"
+                                      /></a></li>
+                                  </ul>
+                                </td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                      <button><a href="/insanswers/">Insert</a></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

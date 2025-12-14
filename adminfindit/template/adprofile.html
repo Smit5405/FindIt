@@ -1,0 +1,76 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+            <div class="edit-profile">
+              <div class="row">
+                
+                <div class="col-xl-15">
+                  <form class="card" method="post" action="/adminpro/" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="card-header pb-0">
+                      <h4 class="card-title mb-0">Edit Profile</h4>
+                      <div class="card-options"><a class="card-options-collapse" href="#" data-bs-toggle="card-collapse"><i class="fe fe-chevron-up"></i></a><a class="card-options-remove" href="#" data-bs-toggle="card-remove"><i class="fe fe-x"></i></a></div>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="row mb-2">
+                          <div class="profile-title">
+                            <div class="d-flex">
+                              <!-- <input type="image" src="{% static 'assets/images/' %}{{ user.user_img }}" alt="Submit" class="img-70 svg#fill-faq" name="user_img" value="{{ user.user_img }}"> -->
+                              <img class="img-70 rounded-circle" alt="" src="{% static 'assets/images/' %}{{ user.user_img }}">
+                              <!-- <input type="file" name="user_img" class="form-control" id="user_img" style="display: none;" accept=".jpg, .jpeg, .png"> -->
+                              <div class="flex-grow-1">
+                                <h3 class="mb-1 f-w-600">{{user.user_name}}</h3>
+                                <p>Admin</p>
+                              </div>
+                            </div>
+                            <input type="file" name="user_img" class="form-control" id="customFile" accept=".png, .jpg, .jpeg" style="width: 30%; margin-left: 20px; margin-top: 10px;">
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                          <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input class="form-control" type="text" name="username" value="{{user.user_name}}" placeholder="Username">
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                          <div class="mb-3">
+                            <label class="form-label">Email address</label>
+                            <input class="form-control" type="email" name="email" value="{{user.email}}" placeholder="Email">
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="mb-3">
+                              <label class="form-label">Contact</label>
+                              <input class="form-control" type="text" name="contact" value="{{user.user_contact}}" placeholder="Contact">
+                            </div>
+                          </div>
+                        <div class="col-sm-6 col-md-6">
+                          <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input class="form-control" type="password" name="password" value="{{user.password}}" placeholder="Password" >
+                          </div>
+                        </div>
+                        
+                      </div>
+                    </div>
+                    <div class="card-footer text-end">
+                      <a href="/adminpro/">
+                      <button class="btn btn-primary" type="submit">Update Profile</button>
+                      </a>
+                    </div>
+                  </form>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}       
+            
+            <div class="col-lg-9">
+              <div class="dashboard_title_area">
+                <h2 style="margin-left: 50px;">Expert Profile</h2>
+                <p class="text" style="margin-left: 50px;">"An expert is a person who has made all the mistakes that can be made in a very narrow field."</p>
+              </div>
+            </div>
+          </div>
+          <div class="row" style="margin-left: 10px;">
+            <div class="col-xl-12">
+              <div class="ps-widget bgc-white bdrs4 p30 mb30 overflow-hidden position-relative">
+                <div class="bdrb1 pb15 mb25">
+                  <h5 class="list-title">Profile Details</h5>
+                </div>
+                <div class="col-xl-7">
+                  <div class="profile-box d-sm-flex align-items-center mb30">
+                    <div class="profile-img mb20-sm">
+                      <img class="w-100 rounded-circle wa-xs" src="{% static 'assets/images/' %}{{ experts.expert_img }}" height="250px"  alt="">
+                    </div>
+                    <!-- <div class="profile-content ml20 ml0-xs">
+                      <div class="d-flex align-items-center my-3">
+                        <a href="#" class="tag-delt text-thm2"><span class="flaticon-delete text-thm2"></span></a>
+                        <a href="#" class="upload-btn ml10">Upload Images</a>
+                      </div>
+                      <p class="text mb-0">Max file size is 1MB, Minimum dimension: 330x300 And Suitable files are .jpg & .png</p>
+                    </div> -->
+                  </div>
+                </div>
+                <div class="col-lg-20">
+                    <form class="form-style1" method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb20">
+                                    <label class="heading-color ff-heading fw500 mb10">Username</label>
+                                    <input type="text" class="form-control" name="expert_name" placeholder="Name" value="{{experts.expert_name}}" disabled>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb20">
+                                    <label class="heading-color ff-heading fw500 mb10">Email Address</label>
+                                    <input type="email" class="form-control" name="email" placeholder="E-mail" value="{{ experts.email }}" disabled>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb20">
+                                    <label class="heading-color ff-heading fw500 mb10">Contact Number</label>
+                                    <input type="text" class="form-control" name="contact" placeholder="Phone" value="{{ experts.contact }}" disabled>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb20">
+                                    <label class="heading-color ff-heading fw500 mb10">Password</label>
+                                    <input type="password" class="form-control" name="password" placeholder="********" value="{{ experts.password }}" disabled>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb20">
+                                    <div class="form-style1">
+                                        <label class="heading-color ff-heading fw500 mb10">Years Of Experience</label>
+                                        <input type="text" class="form-control" name="year_of_experience" placeholder="Experience" value="{{ experts.year_of_experience }}" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+              </div>
+              <div class="ps-widget bgc-white bdrs4 p30 mb30 overflow-hidden position-relative">
+                <div class="bdrb1 pb15 mb25">
+                  <h5 class="list-title">Skills</h5>
+                </div>
+                <div class="col-lg-20">
+                  <div class="row">
+                    <form class="form-style1" method="post">
+                        {% csrf_token %}
+                      <div class="row">
+                        {% for data in keyword %}
+                        <div class="col-sm-6">
+                          <div class="mb20">
+                            <div class="form-style1">
+                              <label class="heading-color ff-heading fw500 mb10">{{data.keyword_id.keyword_name}}</label>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-widget bgc-white bdrs4 p30 mb30 overflow-hidden position-relative">
+                <div class="bdrb1 pb15 mb30 d-sm-flex justify-content-between">
+                  <h5 class="list-title">Answers By Expert</h5>
+                </div>
+                {% for data in answers %}
+                <div class="position-relative">
+                  <div class="educational-quality">
+                    <div class="m-circle text-thm">M</div>
+                    <div class="wrapper mb40 position-relative">
+                      <div class="del-edit">
+                        <!-- <div class="d-flex">
+                          <a href="#" class="icon me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Edit" aria-label="Edit"><span class="flaticon-pencil"></span></a>
+                          <a href="#" class="icon" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Delete" aria-label="Delete"><span class="flaticon-delete"></span></a>
+                        </div> -->
+                        
+                        </div>
+                            
+                            <span class="tag">{{data.answer_date}}</span>
+                            <h5 class="mt15">{{data.answer_doc}}</h5>
+                            <h6 class="text-thm">{{data.question_id.keyword_id.keyword_name}}</h6>
+                            <p>{{data.answer_description}}</p>
+                           
+                        </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+                
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Answer Vote Table</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                      <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Answer Vote ID</th>
+                            <th>Answer ID</th>
+                            <th>Positive Vote</th>
+                            <th>Negative Vote</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                              {% for data in vote %}  
+                              <tr>
+                                <td>{{data.answer_vote_id}}</td>
+                                <td>{{data.answer_id.answer_description}}</td>
+                                <td>{{data.positive_vote}}</td>
+                                <td>{{data.negative_vote}}</td>
+                                <td>
+                                </td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

@@ -1,0 +1,10 @@
+{% load static %}
+{% for data in notification %}
+<li>
+    <div class="user-notification">
+      <div><img src="{% static 'css/../assets/images/avtar/2.jpg' %}" alt="avatar"></div>
+      <div class="user-description"><a href="letter-box.html">
+          <h4>{{data.notification_description}}</h4></a></div>
+    </div>
+</li>
+{% endfor %}

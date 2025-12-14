@@ -1,0 +1,68 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+                
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Videos Table</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                      <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Videos ID</th>
+                            <th>Videos Name</th>
+                            <th>Description</th>
+                            <th>Video Link</th>
+                            <th>Uplod Date</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                              {% for data in videos %}  
+                              <tr>
+                                <td>{{data.videos_id}}</td>
+                                <td>{{data.video_name}}</td>
+                                <td>{{data.description}}</td>
+                                <td>{{data.video_link}}</td>
+                                <td>{{data.uploaded_date}}</td>
+                                <td> 
+                                  <ul class="action"> 
+                                    <li class="edit"><a href="/upvideos/{{data.videos_id}}">
+                                      <img alt="update icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/update.png' %}" 
+                                      type="image/png"
+                                      />
+                                    </a></li>
+                                    <li class="delete"><a href="/delvideos/{{data.videos_id}}">
+                                      <img alt="delete icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/delete.png' %}" 
+                                      type="image/png"
+                                      /></a></li>
+                                  </ul>
+                                </td>
+                              </tr>
+                              {% endfor %}
+                              
+                        </tbody>
+                      </table>
+                      <button><a href="/insvideos/">Insert</a></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

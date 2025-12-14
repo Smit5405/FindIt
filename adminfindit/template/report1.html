@@ -1,0 +1,44 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+</div>
+</div>
+</div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Keywordwise Questions</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                      <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>KEYWORD NAME</th>
+                            <th>NO. OF QUESTIONS</th>
+                            
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                              {% for data in ques %}  
+                              <tr>
+                                <td>{{data.keyword}}</td>
+                                <td>{{data.total}}</td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

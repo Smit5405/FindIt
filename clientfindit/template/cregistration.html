@@ -1,0 +1,260 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+<script
+      src="https://code.jquery.com/jquery-3.7.0.js"
+      integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM="
+      crossorigin="anonymous">
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.js"></script>
+
+<style>
+  .parsley-errors-list {
+      color: red;
+  }
+</style>
+
+  <!-- Search Modal -->
+  <div class="search-modal">
+    <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalToggleLabel"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fal fa-xmark"></i></button>
+          </div>
+          <div class="modal-body">
+            <div class="popup-search-field search_area">
+              <input type="text" class="form-control border-0" placeholder="What service are you looking for today?">
+              <label><span class="far fa-magnifying-glass"></span></label>
+              <button class="ud-btn btn-thm" type="submit">Search</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hiddenbar-body-ovelay"></div>
+
+  <!-- Mobile Nav  -->
+  <div id="page" class="mobilie_header_nav stylehome1">
+    <div class="mobile-menu">
+      <div class="header bdrb1">
+        <div class="menu_and_widgets">
+          <div class="mobile_menu_bar d-flex justify-content-between align-items-center">
+            <a class="mobile_logo" href="#"><img src="{% static 'images/header-logo-dark.svg' %}" alt=""></a>
+            <div class="right-side text-end">
+              <a class="" href="page-login.html">join</a>
+              <a class="menubar ml30" href="#menu"><img src="{% static 'images/mobile-dark-nav-icon.svg' %}" alt=""></a>
+            </div>
+          </div>
+        </div>
+        <div class="posr"><div class="mobile_menu_close_btn"><span class="far fa-times"></span></div></div>
+      </div>
+    </div>
+    <!-- /.mobile-menu -->
+    <nav id="menu" class="">
+      <ul>
+        <li><span>Home</span>
+          <ul>
+            <li><a href="index.html">Home V1</a></li>
+            <li><a href="index2.html">Home V2</a></li>
+            <li><a href="index3.html">Home V3</a></li>
+            <li><a href="index4.html">Home V4</a></li>
+            <li><a href="index5.html">Home V5</a></li>
+            <li><a href="index6.html">Home V6</a></li>
+            <li><a href="index7.html">Home V7</a></li>
+            <li><a href="index8.html">Home V8</a></li>
+            <li><a href="index9.html">Home V9</a></li>
+            <li><a href="index10.html">Home V10</a></li>
+            <li><a href="index11.html">Home V11</a></li>
+            <li><a href="index12.html">Home V12</a></li>
+            <li><a href="index13.html">Home V13</a></li>
+            <li><a href="index14.html">Home V14</a></li>
+            <li><a href="index15.html">Home V15</a></li>
+            <li><a href="index16.html">Home V16</a></li>
+            <li><a href="index17.html">Home V17</a></li>
+            <li><a href="index18.html">Home V18</a></li>
+            <li><a href="index19.html">Home V19</a></li>
+            <li><a href="index20.html">Home V20</a></li>
+          </ul>
+        </li>
+        <li><span>Browse Jobs</span>
+          <ul>
+            <li><span>Services</span>
+              <ul>
+                <li><a href="page-service-v1.html">Service v1</a></li>
+                <li><a href="page-service-v2.html">Service v2</a></li>
+                <li><a href="page-service-v3.html">Service v3</a></li>
+                <li><a href="page-service-v4.html">Service v4</a></li>
+                <li><a href="page-service-v5.html">Service v5</a></li>
+                <li><a href="page-service-v6.html">Service v6</a></li>
+                <li><a href="page-service-v7.html">Service v7</a></li>
+                <li><a href="page-service-all.html">Service All</a></li>
+                <li><a href="page-service-single.html">Service Single</a></li>
+                <li><a href="page-service-single-v1.html">Single V1</a></li>
+                <li><a href="page-service-single-v2.html">Single V2</a></li>
+              </ul>
+            </li>
+            <li><span>Projects</span>
+              <ul>
+                <li><a href="page-project-v1.html">Project v1</a></li>
+                <li><a href="page-project-list-v1.html">List v1</a></li>
+                <li><a href="page-project-list-v2.html">List v2</a></li>
+                <li><a href="page-project-list-v3.html">List v3</a></li>
+                <li><a href="page-project-single.html">Project Single</a></li>
+                <li><a href="page-project-single-v1.html">Single V1</a></li>
+                <li><a href="page-project-single-v2.html">Single V2</a></li>
+              </ul>
+            </li>
+            <li><span>Job View</span>
+              <ul>
+                <li><a href="page-job-list-v1.html">Job list v1</a></li>
+                <li><a href="page-job-list-v2.html">Job list v2</a></li>
+                <li><a href="page-job-list-v3.html">Job list V3</a></li>
+                <li><a href="page-job-list-single.html">Job Single</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><span>Users</span>
+          <ul>
+            <li><span>Dashboard</span>
+              <ul>
+                <li><a href="page-dashboard.html">Dashboard</a></li>
+                <li><a href="page-dashboard-proposal.html">Proposal</a></li>
+                <li><a href="page-dashboard-save.html">Saved</a></li>
+                <li><a href="page-dashboard-message.html">Message</a></li>
+                <li><a href="page-dashboard-reviews.html">Reviews</a></li>
+                <li><a href="page-dashboard-invoice.html">Invoice</a></li>
+                <li><a href="page-dashboard-payouts.html">Payouts</a></li>
+                <li><a href="page-dashboard-statement.html">Statement</a></li>
+                <li><a href="page-dashboard-manage-service.html">Manage Service</a></li>
+                <li><a href="page-dashboard-add-service.html">Add Services</a></li>
+                <li><a href="page-dashboard-manage-jobs.html">Manage Jobs</a></li>
+                <li><a href="page-dashboard-manage-project.html">Manage Project</a></li>
+                <li><a href="page-dashboard-create-project.html">Create Project</a></li>
+                <li><a href="page-dashboard-profile.html">My Profile</a></li>
+              </ul>
+            </li>
+            <li><span>Employee</span>
+              <ul>
+                <li><a href="page-employee-v1.html">Employee V1</a></li>
+                <li><a href="page-employee-v2.html">Employee V2</a></li>
+                <li><a href="page-employee-single.html">Employee Single</a></li>
+              </ul>
+            </li>
+            <li><span>Freelancer</span>
+              <ul>
+                <li><a href="page-freelancer-v1.html">Freelancer V1</a></li>
+                <li><a href="page-freelancer-v2.html">Freelancer V2</a></li>
+                <li><a href="page-freelancer-v3.html">Freelancer V3</a></li>
+                <li><a href="page-freelancer-list-v1.html">List V1</a></li>
+                <li><a href="page-freelancer-list-v2.html">List V2</a></li>
+                <li><a href="page-freelancer-list-v3.html">List V3</a></li>
+                <li><a href="page-freelancer-single.html">Freelancer Single</a></li>
+                <li><a href="page-freelancer-single-v1.html">Single V1</a></li>
+                <li><a href="page-freelancer-single-v2.html">Single V2</a></li>
+              </ul>
+            </li>
+            <li><a href="page-become-seller.html">Become Seller</a></li>
+          </ul>
+        </li>
+        <li><span>Pages</span>
+          <ul>
+            <li><span>About</span>
+              <ul>
+                <li><a href="page-about.html">About v1</a></li>
+                <li><a href="page-about-v2.html">About v2</a></li>
+              </ul>
+            </li>
+            <li><span>Shop</span>
+              <ul>
+                <li><a href="page-shop.html">List</a></li>
+                <li><a href="page-shop-single.html">Single</a></li>
+                <li><a href="page-shop-cart.html">Cart</a></li>
+                <li><a href="page-shop-checkout.html">Checkout</a></li>
+                <li><a href="page-shop-order.html">Order</a></li>
+              </ul>
+            </li>
+            <li><a href="page-contact.html">Contact</a></li>
+            <li><a href="page-error.html">404</a></li>
+            <li><a href="page-faq.html">Faq</a></li>
+            <li><a href="page-help.html">Help</a></li>
+            <li><a href="page-invoice.html">Invoices</a></li>
+            <li><a href="page-login.html">Login</a></li>
+            <li><a href="page-pricing.html">Pricing</a></li>
+            <li><a href="page-register.html">Register</a></li>
+            <li><a href="page-terms.html">Terms</a></li>
+            <li><a href="page-ui-element.html">UI Elements</a></li>
+          </ul>
+        </li>
+        <li><span>Blog</span>
+          <ul>
+            <li><a href="page-blog-v1.html">List V1</a></li>
+            <li><a href="page-blog-v2.html">List V2</a></li>
+            <li><a href="page-blog-v3.html">List V3</a></li>
+            <li><a href="page-blog-single.html">Single</a></li>
+          </ul>
+        </li>
+        <!-- Only for Mobile View -->
+      </ul>
+    </nav>
+  </div>
+  <div class="body_content">
+    <!-- Our SignUp Area -->
+    <section class="our-register">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 m-auto wow fadeInUp" data-wow-delay="300ms">
+            <div class="main-title text-center">
+              <h2 class="title">Register</h2>
+              <p class="paragraph">Give your visitor a smooth online experience with a solid UX design</p>
+            </div>
+          </div>
+        </div>
+        <form method="POST" action="/clientfindit/clientregister/" data-parsley-validate>
+          {% csrf_token %}
+          <div class="row wow fadeInRight" data-wow-delay="300ms">
+            <div class="col-xl-6 mx-auto">
+              <div class="log-reg-form search-modal form-style1 bgc-white p50 p30-sm default-box-shadow1 bdrs12">
+                <div class="mb30">
+                  <h4>Let's create your account!</h4>
+                  <p class="text mt20">Already have an account? <a href="/clientfindit/clientlogin/" class="text-thm">Log In!</a></p>
+                </div>
+                <!-- <div class="mb25">
+                  <label class="form-label fw500 dark-color">Display Name</label>
+                  <input type="text" class="form-control" placeholder="ali">
+                </div> -->
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">Username</label>
+                  <input type="text" class="form-control" name="user_name" placeholder="alitf" required data-parsley-required-message="Username is required">
+                </div>
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">User Contact</label>
+                  <input type="text" class="form-control" name="user_contact" placeholder="0000000000" required data-parsley-required-message="Contact is required">
+                </div>
+                <div class="mb25">
+                  <label class="form-label fw500 dark-color">Email</label>
+                  <input type="email" class="form-control" name="email" placeholder="alitfn58@gmail.com" required data-parsley-required-message="Email is required" data-parsley-type="email">
+                </div>
+                <div class="mb15">
+                  <label class="form-label fw500 dark-color">Password</label>
+                  <input type="text" class="form-control" name="password" placeholder="" required data-parsley-required-message="Password is required" data-parsley-minlength="6">
+                </div>
+                
+                <div class="d-grid mb20">
+                  <button class="ud-btn btn-thm default-box-shadow2" type="submit">Create Account <i class="fal fa-arrow-right-long"></i></button>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </form> 
+      </div>
+    </section>
+
+    {% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+
+  
+
+  <div class="body_content">
+    <!-- Breadcumb Sections -->
+    <section class="breadcumb-section wow fadeInUp mt40">
+      <div class="cta-commmon-v1 cta-banner bgc-thm2 mx-auto maxw1700 pt120 pb120 bdrs16 position-relative overflow-hidden d-flex align-items-center mx20-lg">
+        <img class="left-top-img wow zoomIn" src="{% static 'images/vector-img/left-top.png' %}" alt="">
+        <img class="right-bottom-img wow zoomIn" src="{% static 'images/vector-img/right-bottom.png' %}" alt="">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-5">
+              <div class="position-relative wow fadeInUp" data-wow-delay="300ms">
+                <h2 class="text-white">Post Questions</h2>
+                <p class="text mb0 text-white">"Ask, and it shall be given to you."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Our Contact Info -->
+    <section class="pt-0">
+      <div class="container">
+        <div class="row wow fadeInUp" data-wow-delay="300ms">
+          <div class="col-lg-20">
+            <div class="position-relative mt100">
+                
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="contact-page-form default-box-shadow1 bdrs8 bdr1 p50 mb30-md bgc-white">
+              <form action="" class="form-style1" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                  
+                  <div class="col-md-6">
+                    <div class="mb20">
+                      <!-- <label class="heading-color ff-heading fw500 mb10" for="">User ID</label> -->
+                      <input type="hidden" value="{{user_id}}" class="form-control" name="user_id" placeholder="Tufan">
+                    </div>
+                  </div>
+               
+                  <div class="col-md-10">
+                    <div class="mb20">
+                      <label class="heading-color ff-heading fw500 mb10" for="">Question Doc</label>
+                      <input type="file" class="form-control" name="question_doc">
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="mb20">
+                      <label class="heading-color ff-heading fw500 mb10" for="">Question Description</label>
+                      <textarea  id="" cols="30" rows="6" name="description" placeholder="Description"></textarea>
+                    </div>
+                  </div>
+                  <div class="mb25">
+                    <label class="form-label fw500 dark-color">Question Keyword</label>
+                    <select class="form-select" id="validationDefault04" name="keyword_id" required>
+                      <option selected disabled value>Choose</option>
+                      {% for data in keyword %} 
+                      <option value="{{data.keyword_id}}">{{data.keyword_name}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="">
+                      <button class="ud-btn btn-thm default-box-shadow2" type="submit">Post Questoins <i class="fal fa-arrow-right-long"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> 
+
+    
+
+{% endblock %}

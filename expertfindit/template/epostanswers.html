@@ -1,0 +1,54 @@
+{% extends 'header2.html' %}
+{% load static %}
+{% block content %}
+          
+</div>
+</div>
+</div>
+<!-- Container-fluid starts-->
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-12"> 
+                <div class="card">
+                  <div class="card-header pb-0">
+                    <h4>Post Edit</h4>
+                  </div>
+                  <div class="card-body add-post">
+                    <form class="row needs-validation" novalidate="" method="post" action="/expertfindit/expertposans/{{questions.question_id}}">
+                      {% csrf_token %}
+                      <div class="col-sm-12">
+                        <div class="mb-3"></div>
+
+                          <input type="hidden" name="question_id" value="{{questions.question_id}}">
+
+                          <label for="validationCustom01">Question </label>
+                          <input type="text" value="{{questions.description}}" class="form-control" name="question_id"  disabled>
+                        </div>
+                        <div class="mb-3">
+                            <!-- <label for="validationCustom01">User Id</label> -->
+                            <input type="hidden" value="{{user_id}}" class="form-control" name="user_id" placeholder="Tufan">
+                        </div>
+                        <div class="mb-3">
+                          <label for="validationCustom01">Answer Doc</label>
+                          <input type="file" class="form-control" name="answer_doc">
+                        </div> 
+                        <div class="mb-3">
+                          <label for="validationCustom01">Post</label>
+                          <textarea class="form-control" cols="100" rows="3" name="answer_description" placeholder="Description"></textarea>
+                        </div>
+                      </div>
+                      <div class="btn-showcase text-end">
+                        <button type="submit" class="btn btn-primary">Post</button>
+                      <input class="btn btn-light" type="reset" value="Discard">
+                    </div>
+                    </form>
+                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

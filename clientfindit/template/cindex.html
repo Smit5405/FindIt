@@ -1,0 +1,308 @@
+{% extends 'header1.html' %}
+{% load static %}
+{% block content %}
+{% load mathfilters %}
+
+  <div class="body_content">
+    <!-- Home Banner Style V1 -->
+    <section class="hero-home10 bdrs24 p-0 overflow-hidden">
+      <div class="container-fluid p-0">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="main-banner-wrapper home10-hero-content">
+              <div class="navi_pagi_bottom_center dots_nav_light banner-style-one slider-1-grid owl-theme owl-carousel">
+                <div class="slide slide-one" style="background-image: url(/static/images/home/home-3.jpg);">
+                  <div class="container">
+                    <div class="row">
+                      <div class="col-xl-7 mx-auto text-center">
+                        <!-- <h3 class="banner-title">With talented freelancers <br class="d-none d-lg-block">ando more work.</h3>
+                        <p class="banner-text text-white ff-heading mb30">Millions of people use freeio.com to turn their ideas into reality.</p> -->
+                        <div class="d-sm-flex justify-content-center banner-btn">
+                          <a href="/clientfindit/clientpostques/" class="ud-btn btn-white me-0 me-sm-3">Post Questions</a>
+                          <!-- <a href="page-freelancer-v1.html" class="ud-btn btn-dark">Find Talent</a> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="slide slide-one" style="background-image: url(/static/images/home/home-2.jpg);">
+                  <div class="container">
+                    <div class="row">
+                      <div class="col-xl-7 mx-auto text-center">
+                        <!-- <h3 class="banner-title">Freelance Services For <br class="d-none d-lg-block">Your Business</h3>
+                        <p class="banner-text text-white ff-heading mb30">Millions of people use freeio.com to turn their ideas into reality.</p> -->
+                        <div class="d-sm-flex justify-content-center banner-btn">
+                          <a href="/clientfindit/clientpostques/" class="ud-btn btn-white me-0 me-sm-3">Post Questions</a>
+                          <!-- <a href="page-freelancer-v1.html" class="ud-btn btn-dark">Find Talent</a> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="slide slide-one" style="background-image: url(/static/images/home/home-1.jpg);">
+                  <div class="container">
+                    <div class="row">
+                      <div class="col-xl-7 mx-auto text-center">
+                        <!-- <h3 class="banner-title">With talented freelancers <br class="d-none d-lg-block">ando more work.</h3>
+                        <p class="banner-text text-white ff-heading mb30">Millions of people use freeio.com to turn their ideas into reality.</p> -->
+                        <div class="d-sm-flex justify-content-center banner-btn">
+                          <a href="/clientfindit/clientpostques/" class="ud-btn btn-white me-0 me-sm-3">Post Questions</a>
+                          <!-- <a href="page-freelancer-v1.html" class="ud-btn btn-dark">Find Talent</a> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.carousel-btn-block banner-carousel-btn --> 
+            </div>
+            <!-- /.main-banner-wrapper --> 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Talent by category -->
+    <section class="pb40-md">
+      <div class="container">
+        <div class="row align-items-center wow fadeInUp" data-wow-delay="300ms">
+          <div class="col-lg-9">
+            <div class="main-title2">
+              <h2 class="title">Browse Keywords</h2>
+              <p class="paragraph">"Finding the right keyword is like using a compass—it directs your journey to the right knowledge."</p>
+            </div>
+          </div>
+        </div>
+        <div class="row wow fadeInUp">
+          <div class="col-lg-12">
+            <div class="category-slider-home10 navi_pagi_top_right slider-7-grid owl-carousel owl-theme wow fadeInUp">
+              
+              {% for data in keyword %}
+              <div class="item">
+                <div class="iconbox-style1 bdr1 bdrs16">
+                  <div class="icon"><span class="flaticon-developer"></span></div>
+                  <div class="details mt20">
+                    <!-- <p class="text mb5">1.853 skills</p> -->
+                    <h5 class="title"><a href="/clientfindit/clientquestions/{{data.keyword_id}}">{{data.keyword_name}}</a></h5>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Jobs -->
+    <section class="hover-bgc-color pb90 pb30-md bdrs24">
+      <div class="container">
+        <div class="row align-items-center wow fadeInUp">
+          <div class="col-lg-9">
+            <div class="main-title">
+              <h2 class="title">Latest Questions</h2>
+              <p class="paragraph">"The power to question is the basis of all human progress."</p>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="text-start text-lg-end mb-4 mb-lg-2">
+              <a class="ud-btn2" href="/clientfindit/clientquestions/">Browse All<i class="fal fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          {% for data in questions %}
+          <div class="col-sm-6 col-xl-4">
+            <div class="job-list-style1 default-box-shadow1 bdrs16 bdr1">
+              <div class="d-xl-flex align-items-start">
+                <div class="icon d-flex align-items-center mb20">
+                  <img class="wa" src="{% static 'images/team/client-2.png' %}" alt="">
+                  <span class="fav-icon flaticon-star"></span>
+                </div>
+                
+                <div class="details ml20 ml0-xl">
+                  <h5><a href="/clientfindit/clientanswers/{{data.question_id}}">{{data.description}}</a></h5>
+                  <h6 class="mb-3 text-thm">{{data.question_date}}</h6>
+                </div>
+                
+              </div>
+              <p class="list-inline-item mb-0">{{data.keyword_id.keyword_name}}</p>
+              <p class="list-inline-item mb-0 bdrl1 pl10">{{data.user_id.user_name}}</p>
+              
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Highest Rated Freelancers -->
+    <section class="">
+      <div class="container">
+        <div class="row align-items-center wow fadeInUp">
+          <div class="col-lg-9">
+            <div class="main-title">
+              <h2 class="title">Experts</h2>
+              <p class="paragraph">"Expertise is not about having all the answers; it's about knowing where to find them."</p>
+            </div>
+          </div>
+          
+        </div>
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="team-slider-home10 navi_pagi_bottom_center slider-4-grid owl-carousel owl-theme">
+              {% for data in experts %}
+              <div class="item">
+                <div class="freelancer-style1 text-center bdr1 hover-box-shadow mb60">
+                  <div class="thumb w90 mb25 mx-auto position-relative rounded-circle">
+                    <img class="rounded-circle mx-auto" src="/static/assets/images/{{data.expert_img}}" alt="" height="100px" width="100px">
+                    <span class="online"></span>
+                  </div>
+                  <div class="details">
+                    <h5 class="title mb-1">{{data.expert_name}}</h5>
+                    <p class="mb-0"><h5>{{data.email}}</h5>
+                    <div class="review"><h5>{{data.year_of_experience}} Years of Experience</h5></div>
+                    <hr class="opacity-100 mt20 mb15">
+                    <div class="d-grid mt15">
+                      <a href="/clientfindit/clientexpertpro/{{data.expert_id}}" class="ud-btn btn-white2">View Profile<i class="fal fa-arrow-right-long"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner-about2 at-home10-2 mx-auto position-relative pt60-lg pb60-lg">
+      <div class="container">
+        <div class="row align-items-center wow fadeInDown" data-wow-delay="400ms">
+          <div class="col-lg-7 col-xl-5 offset-xl-1 wow fadeInRight mb60-xs mb100-md">
+            <div class="mb30">
+              <div class="main-title">
+                <h2 class="title">Find It <br class="d-none d-xl-block"> <h3>Where Users Interact With Eachother</h3></h2>
+              </div>
+            </div>
+            <div class="why-chose-list">
+              <div class="list-one d-flex align-items-start mb30">
+                <span class="list-icon flex-shrink-0 flaticon-badge"></span>
+                <div class="list-content flex-grow-1 ml20">
+                  <h4 class="mb-1">Introduction</h4>
+                  <p class="text mb-0 fz15">This website primarily serves as a platform for users to seek answers, solutions, or insights by posting questions or errors they encounter. <br class="d-none d-lg-block"> verification.</p>
+                </div>
+              </div>
+              <div class="list-one d-flex align-items-start mb30">
+                <span class="list-icon flex-shrink-0 flaticon-money"></span>
+                <div class="list-content flex-grow-1 ml20">
+                  <h4 class="mb-1">About Subscription</h4>
+                  <p class="text mb-0 fz15"> User gets access of Books, Videos and Expert Users <br class="d-none d-lg-block"> which helps user to grow </p>
+                </div>
+              </div>
+              <div class="list-one d-flex align-items-start mb30">
+                <span class="list-icon flex-shrink-0 flaticon-security"></span>
+                <div class="list-content flex-grow-1 ml20">
+                  <h4 class="mb-1">Safe and secure</h4>
+                  <p class="text mb-0 fz15">Focus on your work knowing we help protect your data and privacy. We’re here with 24/7 support if you need it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-xl-4 wow fadeInLeft">
+            <div class="listbox-style1 px30 py-5 bdrs16 bgc-dark position-relative">
+              <div class="list-style1">
+                <ul class="mb-0">
+                  <li class="text-white fw500"><i class="far fa-check dark-color bgc-white"></i>The best for your queries</li>
+                  <li class="text-white fw500"><i class="far fa-check dark-color bgc-white"></i>"Solving questions is ultimate goal!"</li>
+                  <li class="text-white fw500"><i class="far fa-check dark-color bgc-white"></i>Protected payments, every time</li>
+                  <li class="text-white fw500 mb-0"><i class="far fa-check dark-color bgc-white"></i>24/7 support</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <img class="home10-cta-img bdrs24" src="{% static 'images/about/about-10.jpg' %}" alt="">
+    </section>
+  
+    <div class="body_content">
+      <!-- Pricing Table -->
+      <section class="our-pricing pb90 pb30-md">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 m-auto wow fadeInUp">
+              <div class="main-title text-center mb30">
+                <h2 class="title">Subscription Plans</h2>
+                <p class="paragraph mt10">Give your visitor a smooth online experience with a solid UX design</p>
+              </div>
+            </div>
+          </div>
+          <div class="row wow fadeInUp" data-wow-delay="300ms">
+            {% for data in subs %}
+              <div class="col-sm-6 col-xl-3">
+                  <div class="pricing_packages text-center bdrs16 overflow-hidden">
+                  <div class="heading mb10">
+                      <h1 class="text2">₹ {{data.amount}}<small>/ {{data.durations_descriptions}}</small></h1>
+                      <!-- <h1 class="text1">$139 <small>/ monthly</small></h1> -->
+                      <h4 class="package_title mt-2">{{data.subscription_name}}</h4>
+                  </div>
+                  <div class="details">
+                    <p class="text mb30">One time fee for one listing or task highlighted in search results</p>
+                   
+
+
+                     {% if request.session.subscription != None %}
+                            <p class="ud-btn btn-white2 add-joining at-home10">Already Subscribed</p>
+                    {% else %}
+              
+
+                    <div class="d-grid">
+                    <!-- <a href="#" class="ud-btn btn-dark-border">Buy Now<i class="fal fa-arrow-right-long"></i></a> -->
+                    <form  action="/clientfindit/clientsuccess/{{data.subscription_id}}/" method="POST">
+                      <!-- class="text-center border border-light p-5" -->
+                      {% csrf_token %}
+                    
+                    
+                      <input type="hidden" name="user_id" id="user_id" required class="form-control mb-4"
+                             placeholder="Name" value="{{request.session.cid}}">
+                    
+                      <!-- RAZORPAY INTEGRATION HERE -->
+                      
+                      <script src="https://checkout.razorpay.com/v1/checkout.js"
+                              data-key="rzp_test_xqFLVuhCdrFUUI"
+                              data-amount="{{data.amount|mul:100}}"
+                              data-currency="INR"
+                              data-order_id="{{payment.id}}"
+                              data-buttontext="BUY NOW"
+                              data-name="Findit"
+                              data-url_root= "https://eneqd3r9zrjok.x.pipedream.net/",
+                              data-description="Subscription"
+                              data-image="/client_static/assets/images/shop/logo2.png"
+                              data-prefill.name="Findit"
+                              data-prefill.email="prajapatishanti1957@gmail.com"
+                              data-theme.color="#F37254">
+                    
+                      </script>
+                      <!-- <i class="fal fa-arrow-right-long"></i> -->
+                      </form>
+                    </div>
+                    {% endif %}
+                </div>
+                  </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+  
+      
+      
+      <a class="scrollToHome" href="#"><i class="fas fa-angle-up"></i></a>
+    </div>
+    
+    <a class="scrollToHome" href="#"><i class="fas fa-angle-up"></i></a>
+  </div>
+</div>
+{% endblock %}

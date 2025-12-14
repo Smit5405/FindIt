@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  
+<!-- Mirrored from admin.pixelstrap.net/zono/template/datatable-ext-autofill.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 28 Sep 2024 05:47:15 GMT -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zono admin is super flexible, powerful, clean &amp; modern responsive bootstrap 5 admin template with unlimited possibilities.">
+    <meta name="keywords" content="admin template, Zono admin template, dashboard template, flat admin template, responsive admin template, web app">
+    <meta name="author" content="pixelstrap">
+    <link rel="icon" href="{% static 'css/../assets/images/favicon.png'%}" type="image/x-icon">
+    <link rel="shortcut icon" href="{% static 'css/../assets/images/favicon.png'%}" type="image/x-icon">
+    <title>Zono - Premium Admin Template</title>
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i,900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/font-awesome.css'%}">
+    <!-- ico-font-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/icofont.css'%}">
+    <!-- Themify icon-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/themify.css'%}">
+    <!-- Flag icon-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/flag-icon.css'%}">
+    <!-- Feather icon-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/feather-icon.css'%}">
+    <!-- Plugins css start-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/slick.css'%}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/slick-theme.css'%}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/scrollbar.css'%}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/animate.css'%}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/datatables.css'%}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/datatable-extension.css'%}">
+    <!-- Plugins css Ends-->
+    <!-- Bootstrap css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/vendors/bootstrap.css'%}">
+    <!-- App css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/style.css'%}">
+    <link id="color" rel="stylesheet" href="{% static 'css/../assets/css/color-1.css'%}" media="screen">
+    <!-- Responsive css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/../assets/css/responsive.css'%}">
+  </head>
+  <body>
+    <!-- tap on top starts-->
+    <div class="tap-top"><i data-feather="chevrons-up"></i></div>
+    <!-- tap on tap ends--> 
+    <!-- loader starts-->
+    <div class="loader-wrapper">
+      <div class="theme-loader">    
+        <div class="loader-p"></div>
+      </div>
+    </div>
+    <!-- loader ends-->
+    <!-- page-wrapper Start-->
+    <div class="page-wrapper compact-wrapper" id="pageWrapper">
+      <!-- Page Header Start-->
+      <div class="page-header">
+        <div class="header-wrapper row m-0">
+          <div class="header-logo-wrapper col-auto p-0">
+            <div class="logo-wrapper"><a href="index.html"> <img class="img-fluid for-light" src="{% static 'css/../assets/images/findit1.png'%}" alt=""><img class="img-fluid for-dark" src="{% static 'css/../assets/images/logo/logo_dark.png" alt=""></a></div>
+            <div class="toggle-sidebar">
+              <svg class="sidebar-toggle"> 
+                <use href="https://admin.pixelstrap.net/zono/assets/svg/icon-sprite.svg#stroke-animation"></use>
+              </svg>
+            </div>
+          </div>
+          <form class="col-sm-4 form-inline search-full d-none d-xl-block" action="#" method="get">
+            <div class="form-group">
+              <div class="Typeahead Typeahead--twitterUsers">
+                <div class="u-posRelative">
+                  <h1 style="color: #206856; font-family: Arial, sans-serif;"> Admin Dashboard </h1>
+                  <!-- <svg class="search-bg svg-color">
+                    <use href="https://admin.pixelstrap.net/zono/assets/svg/icon-sprite.svg#search"></use>
+                  </svg> -->
+                </div>
+              </div>
+            </div>
+          </form>
+          <div class="nav-right col-xl-8 col-lg-12 col-auto pull-right right-header p-0">
+            <ul class="nav-menus">
+              <li class="serchinput">
+                <div class="serchbox">
+                  <svg>
+                    <use href="https://admin.pixelstrap.net/zono/assets/svg/icon-sprite.svg#search"></use>
+                  </svg>
+                </div>
+                <div class="form-group search-form">
+                  <input type="text" placeholder="Search here...">
+                </div>
+              </li>
+              <li class="onhover-dropdown"> 
+                <div class="notification-box">
+                  <a href="/shownotifications/">
+                  <img src="{% static 'assets/images/notificationbell.svg' %}" height="20px" width="30px"></a>
+                  <!-- <svg> 
+                    <use href="https://admin.pixelstrap.net/zono/assets/svg/icon-sprite.svg#Bell"></use>
+                  </svg> -->
+                </div>
+              </li>
+              
+              
+              <li class="profile-nav onhover-dropdown pe-0 py-0">
+                <div class="d-flex align-items-center profile-media"><img class="b-r-25" src="{% static 'assets/images/' %}{{request.session.uimage}}" height="45" width="45" alt="">
+                  <div class="flex-grow-1 user"><span>{{request.session.name}}</span>
+                    <p class="mb-0 font-nunito">ADMIN 
+                      <svg>
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#header-arrow-down"></use>
+                      </svg>
+                    </p>
+                  </div>
+                </div>
+                <ul class="profile-dropdown onhover-show-div">
+                  <li><a href="/adminpro/"><i data-feather="user"></i><span>Account </span></a></li>
+                  <li><a href="/logout/"> <i data-feather="log-in"></i><span>Log Out</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <script class="result-template" type="text/x-handlebars-template">
+            <div class="ProfileCard u-cf">              
+            <div class="ProfileCard-avatar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-airplay m-0"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path><polygon points="12 15 17 21 7 21 12 15"></polygon></svg></div>
+            <div class="ProfileCard-details">
+            <div class="ProfileCard-realName">{{name}}</div>
+            </div>
+            </div>
+          </script>
+          <script class="empty-template" type="text/x-handlebars-template"><div class="EmptyMessage">Your search turned up 0 results. This most likely means the backend is down, yikes!</div></script>
+        </div>
+      </div>
+      <!-- Page Header Ends-->
+      <!-- Page Body Start-->
+      <div class="page-body-wrapper">
+        <!-- Page Sidebar Start-->
+        <div class="sidebar-wrapper" data-layout="stroke-svg">
+          <div>
+            <div class="logo-wrapper"><a href="/dashboard/"><img class="img-fluid for-light" src="{% static 'css/../assets/images/findit002.png'%}" alt="" style="height: 100px; width: 150px; margin-right:30px; margin-top:-25px"><img class="img-fluid for-dark" src="{% static 'css/../assets/images/logo/logo_dark.png" alt=""></a>
+              <div class="toggle-sidebar">
+                <img src="{% static 'css/../assets/images/toggleicon.svg' %}" height="20px" width="30px">
+                <!-- <svg class="sidebar-toggle"> 
+                  <use href="https://admin.pixelstrap.net/zono/assets/svg/icon-sprite.svg#toggle-icon"></use>
+                </svg> -->
+              </div>
+            </div>
+            <div class="logo-icon-wrapper"><a href="index.html"><img class="img-fluid" src="{% static 'css/../assets/images/logo/logo-icon.png'%}" alt=""></a></div>
+            <nav class="sidebar-main">
+              <div class="left-arrow" id="left-arrow"><i data-feather="arrow-left"></i></div>
+              <div id="sidebar-menu">
+                <ul class="sidebar-links" id="simple-bar">
+                  <li class="back-btn"><a href="index.html"><img class="img-fluid" src="{% static 'css/../assets/images/logo/logo-icon.png'%}" alt=""></a>
+                    <div class="mobile-back text-end"><span>Back</span><i class="fa fa-angle-right ps-2" aria-hidden="true"></i></div>
+                  </li>
+                  <li class="pin-title sidebar-main-title">
+                    <div> 
+                      <h6>Pinned</h6>
+                    </div>
+                  </li>
+                  <li class="sidebar-main-title">
+                    <div>
+                      <h6 class="lan-1">General</h6>
+                    </div>
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title" href="/dashboard/">
+                    <img src="{% static 'assets/images/home.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-home"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-home"></use>
+                      </svg><span class="lan-3">Dashboard</span></a>
+                    
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title" href="#">
+                    <img src="{% static 'assets/images/widgets.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-widget"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-widget"></use>
+                      </svg><span>Reports</span></a>
+                      <ul class="sidebar-submenu">
+                        <li><a href="/report1/">Keywordwise Questions</a></li>
+                        <li> <a href="/report2/">Expert Report </a></li>
+                        <li><a href="/report3/">Datewise Questions </a></li>
+                      </ul>
+                  </li>
+                  
+                  <li class="sidebar-main-title">
+                    <div>
+                      <h6>Tables</h6>
+                    </div>
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack">    </i><a class="sidebar-link sidebar-title" href="/showusers/">
+                    <img src="{% static 'assets/images/user.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-project"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-project"></use>
+                      </svg> 
+                      <span>Users</span></a>
+                    <!-- <ul class="sidebar-submenu">
+                      <li><a href="projects.html">Project List</a></li>
+                      <li><a href="projectcreate.html">Create new</a></li>
+                    </ul> -->
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showsubscription/">
+                    <img src="{% static 'assets/images/usersubs.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-file"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-file"></use>
+                      </svg><span>User Subscription   </span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showexpertusers/">
+                    <img src="{% static 'assets/images/user.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-board"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-board"></use>
+                      </svg><span>Expert Users</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title" href="/showexpertpref/">
+                    <img src="{% static 'assets/images/expertpref.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-ecommerce"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-ecommerce"></use>
+                      </svg><span>Experts Preference</span></a>
+                    
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"> </i><a class="sidebar-link sidebar-title link-nav" href="/showkeywords/">
+                    <img src="{% static 'assets/images/keywords.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-email"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-email"></use>
+                      </svg><span>Keywords</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title" href="/showquestions/"> 
+                    <img src="{% static 'assets/images/questions.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-chat"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-chat"></use>
+                      </svg><span>Questions</span></a>
+                    <!-- <ul class="sidebar-submenu">
+                      <li><a href="private-chat.html">Private Chat</a></li>
+                      <li><a href="group-chat.html">Group Chat</a></li>
+                    </ul> -->
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title" href="/showanswers/">
+                    <img src="{% static 'assets/images/answers.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-user"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-user"></use>
+                      </svg><span>Answers</span></a>
+                    <!-- <ul class="sidebar-submenu">
+                      <li><a href="user-profile.html">Users Profile</a></li>
+                      <li><a href="edit-profile.html">Users Edit</a></li>
+                      <li><a href="user-cards.html">Users Cards</a></li>
+                    </ul> -->
+                  </li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showanswervote">
+                    <img src="{% static 'assets/images/vote.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-bookmark"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-bookmark"> </use>
+                      </svg><span>Answers Vote </span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showfavanswers">
+                    <img src="{% static 'assets/images/favouriteans.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-contact"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-contact"> </use>
+                      </svg><span>Favourites Answers</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showbooks/">
+                    <img src="{% static 'assets/images/book.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-task"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-task"> </use>
+                      </svg><span>Books</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showvideos/">
+                    <img src="{% static 'assets/images/video.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-calendar"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-calender"></use>
+                      </svg><span>Videos</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showwishlist">
+                    <img src="{% static 'assets/images/wishlist.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-social"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-social"> </use>
+                      </svg><span>Wishlist</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/shownotifications/">
+                    <img src="{% static 'assets/images/notification.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-to-do"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-to-do"> </use>
+                      </svg><span>Notification</span></a></li>
+                  <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title link-nav" href="/showfeedback/">
+                    <img src="{% static 'assets/images/feedback.svg' %}" height="20px" width="30px">
+                      <!-- <svg class="stroke-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#stroke-search"></use>
+                      </svg> -->
+                      <svg class="fill-icon">
+                        <use href="https://admin.pixelstrap.net/zonoassets/svg/icon-sprite.svg#fill-search"> </use>
+                      </svg><span>Feedback</span></a></li>
+                      <li><a></a></li>
+                      <li><a></a></li>
+              </div>
+              <div class="right-arrow" id="right-arrow"><i data-feather="arrow-right"></i></div>
+            </nav>
+          </div>
+        </div>
+        <!-- Page Sidebar Ends-->
+        <div class="page-body">
+          <div class="container-fluid">
+            <div class="page-title">
+              <div class="row">
+    {% block content %}  
+    
+    {% endblock %}
+
+                <!-- footer start-->
+                <footer class="footer">
+                  <div class="container-fluid">
+                    <div class="row">
+                      <div class="col-md-6 p-0 footer-copyright">
+                        <p class="mb-0">Copyright 2025 © Findit theme by Veritas.</p>
+                      </div>
+                      <div class="col-md-6 p-0">
+                        <p class="heart mb-0">Hand crafted &amp; made with
+                          <svg class="footer-icon">
+                            <use href="https://admin.pixelstrap.net/zono/assets/svg/icon-sprite.svg#heart"></use>
+                          </svg>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+<!-- latest jquery-->
+<script src="{% static 'css/../assets/js/jquery.min.js'%}"></script>
+<!-- Bootstrap js-->
+<script src="{% static 'css/../assets/js/bootstrap/bootstrap.bundle.min.js'%}"></script>
+<!-- feather icon js-->
+<script src="{% static 'css/../assets/js/icons/feather-icon/feather.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/icons/feather-icon/feather-icon.js'%}"></script>
+<!-- scrollbar js-->
+<script src="{% static 'css/../assets/js/scrollbar/simplebar.js'%}"></script>
+<script src="{% static 'css/../assets/js/scrollbar/custom.js'%}"></script>
+<!-- Sidebar jquery-->
+<script src="{% static 'css/../assets/js/config.js'%}"></script>
+<!-- Plugins JS start-->
+<script src="{% static 'css/../assets/js/sidebar-menu.js'%}"></script>
+<script src="{% static 'css/../assets/js/sidebar-pin.js'%}"></script>
+<script src="{% static 'css/../assets/js/slick/slick.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/slick/slick.js'%}"></script>
+<script src="{% static 'css/../assets/js/header-slick.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatables/jquery.dataTables.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.buttons.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/jszip.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/buttons.colVis.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/pdfmake.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/vfs_fonts.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.autoFill.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.select.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/buttons.bootstrap4.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/buttons.html5.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/buttons.print.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.responsive.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.keyTable.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.colReorder.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.fixedHeader.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.rowReorder.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/dataTables.scroller.min.js'%}"></script>
+<script src="{% static 'css/../assets/js/datatable/datatable-extension/custom.js'%}"></script>
+<script src="{% static 'css/../assets/js/tooltip-init.js'%}"></script>
+<!-- Plugins JS Ends-->
+<!-- Theme js-->
+<script src="{% static 'css/../assets/js/script.js'%}"></script>
+<!-- <script src="{% static 'css/../assets/js/theme-customizer/customizer.js'%}"></script> -->
+<!-- Plugin used-->
+</body>
+
+<!-- Mirrored from admin.pixelstrap.net/zono/template/datatable-ext-autofill.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 28 Sep 2024 05:47:20 GMT -->
+</html>

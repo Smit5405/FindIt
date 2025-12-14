@@ -1,0 +1,54 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+    <form method="POST">
+        {% csrf_token %}
+                
+      </div>
+    </div>
+  </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Expert Report</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                        <select name="keyword" class="form-control">
+                            {% for data in keyword %}
+                                <option value="{{data.keyword_id}}">{{data.keyword_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div><br/>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <br/><br/><br/>
+
+
+                    <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Expert NAME</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                              {% for data in euser %}  
+                              <tr>
+                                <td>{{data.expert_id.expert_name}}</td>
+                              </tr>
+                              {% endfor %}
+                            
+                        </tbody>
+                      </table>
+                    
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

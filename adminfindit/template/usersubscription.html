@@ -1,0 +1,66 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+                
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header pb-0 card-no-border">
+                    <h4>Users Subscription Table</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="dt-ext table-responsive theme-scrollbar">
+                      <table class="display" id="export-button">
+                        <thead>
+                          <tr>
+                            <th>Subscription ID</th>
+                            <th>Subscription Name</th>
+                            <th>Amount</th>
+                            <th>Durations Description</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                              {% for data in usersubscription %}  
+                              <tr>
+                                <td>{{data.subscription_id}}</td>
+                                <td>{{data.subscription_name}}</td>
+                                <td>{{data.amount}}</td>
+                                <td>{{data.durations_descriptions}}</td>
+                                <td> 
+                                  <ul class="action"> 
+                                    <li class="edit"><a href="/upsubs/{{data.subscription_id}}">
+                                      <img alt="update icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/update.png' %}" 
+                                      type="image/png"
+                                      />
+                                    </a></li>
+                                    <li class="delete"><a href="/delsubscription/{{data.subscription_id}}">
+                                      <img alt="delete icon" height="15px" width="15px" 
+                                      src="{% static 'assets/images/delete.png' %}" 
+                                      type="image/png"
+                                      /></a></li>
+                                    </li>
+                                  </ul>
+                                </td>
+                              </tr>
+                              {% endfor %}
+                        </tbody>
+                      </table>
+                      <button><a href="/inssubs/">Insert</a></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+        
+{% endblock %}

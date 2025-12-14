@@ -1,0 +1,53 @@
+{% extends 'header2.html' %}
+{% load static %}
+{% block content %}
+
+            </div>
+          </div>
+        </div>
+          <!-- Container-fluid starts-->
+          <div class="container-fluid">
+            <div class="faq-wrap">
+              {% for data in questions %}
+                <div class="row">
+                  <div class="col-xl-6 xl-100">
+                    <div class="card">
+                      <div class="job-search">
+                        <div class="card-body">
+                          <div class="d-flex">
+                            <div class="flex-grow-1">
+                              <h6 class="f-w-600">{{data.keyword_id.keyword_name}}</h6>
+                              <p>{{data.description}}</p>
+                            </div>
+                          </div>
+                          <p></p>
+                          <a href="/expertfindit/expertposans/{{data.question_id}}">
+                          <button class="btn btn-primary">Post Answer</button>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>  
+                </div>
+              {% endfor %}
+              <div class="mail-pagination" style="margin-left: 1100px; margin-top: 10px;">
+                {% if questions.has_other_pages %}
+                  <button class="pagination-button" id="prev-button"
+                    {% if questions.has_previous %}
+                      onclick="location.href='?page={{ questions.previous_page_number }}'"
+                    {% else %} disabled {% endif %}
+                    aria-label="Previous page" title="Previous page">&lt;</button>
+
+                  <button class="pagination-button" id="next-button"
+                    {% if questions.has_next %}
+                      onclick="location.href='?page={{ questions.next_page_number }}'"
+                    {% else %} disabled {% endif %}
+                    aria-label="Next page" title="Next page">&gt;</button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <!-- Container-fluid Ends-->
+        </div>
+
+{% endblock %}
